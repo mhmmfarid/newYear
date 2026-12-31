@@ -7,18 +7,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Latar pita, sparkle & hati melayang -->
+  <!-- Latar pita, sparkle & kembang api pastel lembut -->
   <div class="bg-pattern" aria-hidden="true"></div>
+  <canvas class="fireworks-canvas" id="fireworksCanvas" aria-hidden="true"></canvas>
   <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
   <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
 
-  <!-- Tombol musik kotak musik lembut (opsional) -->
+  <!-- Tombol musik kotak musik lembut -->
   <button
     type="button"
     class="music-btn"
@@ -32,7 +33,18 @@
   <main class="app-shell">
     <!-- ==================== SCREEN 1: PASSCODE ==================== -->
     <section class="screen active" id="screen-1" aria-label="Masukkan password">
+      <!-- Mini polaroid melayang manis di sisi luar (tampil lega di layar lebar) -->
+      <div class="corner-polaroid cp-tl" aria-hidden="true">
+        <img src="assets/aisya/photo-01.jpg" alt="" />
+        <span>aicey 💛</span>
+      </div>
+      <div class="corner-polaroid cp-br" aria-hidden="true">
+        <img src="assets/aisya/photo-24.jpg" alt="" />
+        <span>us ♡</span>
+      </div>
+
       <div class="passcode-card">
+        <div class="washi-tape" aria-hidden="true"></div>
         <h1 class="heading-gold heading-sm">
           hallo <span class="js-nickname">aisya</span>aa!!<br />
           ada kejutan nihh <span class="emoji-soft">🤍</span>
@@ -48,10 +60,7 @@
           />
         </div>
 
-        <div class="hearts-row" id="heartsRow" title="Ketuk untuk hapus" role="status" aria-live="polite">
-          <!-- 6 heart indicators rendered by JS -->
-        </div>
-
+        <div class="hearts-row" id="heartsRow" title="Ketuk untuk hapus" role="status" aria-live="polite"></div>
         <div class="pin-error" id="pinError" aria-live="polite"></div>
 
         <div class="keypad" id="keypad">
@@ -76,13 +85,18 @@
     <!-- ==================== SCREEN 2: UNLOCKED ==================== -->
     <section class="screen" id="screen-2" aria-label="Password berhasil dibuka">
       <div class="stage">
-        <div class="mascot-wrap mascot-lg">
-          <img
-            src="assets/mascot-peek.jpg"
-            alt="Maskot kuning mengintip senang"
-            class="mascot-img blend-soft"
-            draggable="false"
-          />
+        <div class="mascot-with-stamp">
+          <div class="mascot-wrap mascot-lg">
+            <img
+              src="assets/mascot-peek.jpg"
+              alt="Maskot kuning mengintip senang"
+              class="mascot-img blend-soft"
+              draggable="false"
+            />
+          </div>
+          <div class="stamp-photo stamp-right" aria-hidden="true">
+            <img src="assets/aisya/photo-03.jpg" alt="" />
+          </div>
         </div>
         <h2 class="heading-dark">
           WAAAAA!!<br />
@@ -98,13 +112,18 @@
     <!-- ==================== SCREEN 3: READY QUESTION ==================== -->
     <section class="screen" id="screen-3" aria-label="Pertanyaan siap masuk tahun baru">
       <div class="stage">
-        <div class="mascot-wrap mascot-lg">
-          <img
-            src="assets/mascot-ready.jpg"
-            alt="Maskot kuning lucu tersenyum"
-            class="mascot-img blend-soft"
-            draggable="false"
-          />
+        <div class="mascot-with-stamp">
+          <div class="mascot-wrap mascot-lg">
+            <img
+              src="assets/mascot-ready.jpg"
+              alt="Maskot kuning lucu tersenyum"
+              class="mascot-img blend-soft"
+              draggable="false"
+            />
+          </div>
+          <div class="stamp-photo stamp-left" aria-hidden="true">
+            <img src="assets/aisya/photo-07.jpg" alt="" />
+          </div>
         </div>
         <h2 class="heading-question">
           <span class="js-nickname">aisya</span>a, udah siap masuk ke<br />
@@ -125,18 +144,23 @@
     <!-- ==================== SCREEN 4: EXCITED ==================== -->
     <section class="screen" id="screen-4" aria-label="Yeay siap buka kejutan">
       <div class="stage">
-        <div class="mascot-wrap mascot-lg">
-          <img
-            src="assets/mascot-bath.jpg"
-            alt="Maskot kuning merayakan dengan gembira"
-            class="mascot-img blend-soft"
-            draggable="false"
-          />
+        <div class="mascot-with-stamp">
+          <div class="mascot-wrap mascot-lg">
+            <img
+              src="assets/mascot-bath.jpg"
+              alt="Maskot kuning merayakan dengan gembira"
+              class="mascot-img blend-soft"
+              draggable="false"
+            />
+          </div>
+          <div class="stamp-photo stamp-right stamp-tilt-alt" aria-hidden="true">
+            <img src="assets/aisya/photo-02.jpg" alt="" />
+          </div>
         </div>
         <h2 class="heading-dark">YEAYYYY!!</h2>
         <p class="body-copy body-narrow">
           makasih udah mau buka kejutan kecil dari aku. sekarang siap-siap yaa,
-          ada pesan spesial buat manusia favorit akuuu <span class="emoji-soft">🤍</span>
+          ada pesan &amp; kenangan spesial buat manusia favorit akuuu <span class="emoji-soft">🤍</span>
         </p>
         <button type="button" class="btn-primary btn-pulse" data-next="5">
           GASSS BUKA!! ♡
@@ -147,27 +171,35 @@
     <!-- ==================== SCREEN 5: HAPPY NEW YEAR BANNER ==================== -->
     <section class="screen" id="screen-5" aria-label="Happy New Year 2027">
       <div class="stage">
-        <div class="mascot-wrap mascot-lg">
-          <img
-            src="assets/mascot-kiss.jpg"
-            alt="Maskot kuning memberi kecupan manis"
-            class="mascot-img blend-soft"
-            draggable="false"
-          />
+        <div class="hero-polaroid-cluster">
+          <div class="mini-pol mp-left">
+            <img src="assets/aisya/photo-01.jpg" alt="Aisya" />
+          </div>
+          <div class="mascot-wrap mascot-md">
+            <img
+              src="assets/mascot-kiss.jpg"
+              alt="Maskot kuning memberi kecupan manis"
+              class="mascot-img blend-soft"
+              draggable="false"
+            />
+          </div>
+          <div class="mini-pol mp-right">
+            <img src="assets/aisya/photo-23.jpg" alt="Aisya" />
+          </div>
         </div>
-        <h2 class="heading-gold heading-xl">
+        <h2 class="heading-gold heading-xl shimmer-text">
           HAPPY NEW YEAR <span class="js-year">2027</span>!!
         </h2>
         <p class="body-copy body-narrow">
           new year, new memories, but still the same person i wanna spend my days with. YOUUU!!
         </p>
         <button type="button" class="btn-primary" data-next="6">
-          next surprise 🤍
+          baca suratnya yuk 🤍
         </button>
       </div>
     </section>
 
-    <!-- ==================== SCREEN 6: LOVE LETTER ==================== -->
+    <!-- ==================== SCREEN 6: LOVE LETTER (SCRAPBOOK) ==================== -->
     <section class="screen screen-letter" id="screen-6" aria-label="Surat Tahun Baru untuk Aisya">
       <div class="letter-layout">
         <h2 class="heading-gold heading-letter">
@@ -178,9 +210,7 @@
         <div class="letter-card-shell">
           <div class="letter-card" id="letterCard">
             <h3 class="letter-title" id="letterTitle">selamat tahun baru sayangku 🥰🤍</h3>
-            <div class="letter-body" id="letterBody">
-              <!-- Diisi otomatis dari config.js -->
-            </div>
+            <div class="letter-body" id="letterBody"></div>
             <div class="letter-signoff">
               <p id="letterSignoff">with lots of love,</p>
               <p class="letter-sender" id="letterSender">selalu untuk Aisya 💛</p>
@@ -190,23 +220,63 @@
         </div>
 
         <button type="button" class="btn-primary letter-cta" data-next="7">
+          lihat foto-foto lucumu 📸
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 7: INTERACTIVE POLAROID GALLERY ==================== -->
+    <section class="screen screen-gallery" id="screen-7" aria-label="Galeri Foto Aisya">
+      <div class="gallery-layout">
+        <div class="gallery-header">
+          <h2 class="heading-gold heading-gallery">
+            OUR FAVORITE FACES ♡
+          </h2>
+          <p class="gallery-sub">ketuk fotonya buat ganti atau lihat semua ✨</p>
+          <div class="gallery-toolbar">
+            <span class="counter-pill" id="photoCounter">1 / 13</span>
+            <button type="button" class="mode-toggle" id="modeToggle">
+              ▦ lihat semua
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Tumpukan Polaroid (Default) -->
+        <div class="deck-view" id="deckView">
+          <div class="polaroid-deck" id="polaroidDeck" title="Ketuk kartu untuk foto berikutnya"></div>
+          <div class="deck-controls">
+            <button type="button" class="nav-circle" id="prevPhoto" aria-label="Foto sebelumnya">←</button>
+            <button type="button" class="btn-secondary btn-mini" id="shufflePhotos">acak 🎲</button>
+            <button type="button" class="nav-circle" id="nextPhoto" aria-label="Foto berikutnya">→</button>
+          </div>
+        </div>
+
+        <!-- Mode Grid Scrapbook (Tampil saat klik "lihat semua") -->
+        <div class="grid-view hidden" id="gridView">
+          <div class="polaroid-grid" id="polaroidGrid"></div>
+        </div>
+
+        <button type="button" class="btn-primary gallery-cta" data-next="8">
           next surprise 🤍
         </button>
       </div>
     </section>
 
-    <!-- ==================== SCREEN 7: CHEERS TO 2027 ==================== -->
-    <section class="screen" id="screen-7" aria-label="Cheers to 2027">
+    <!-- ==================== SCREEN 8: CHEERS TO 2027 (PHOTO ORBIT) ==================== -->
+    <section class="screen" id="screen-8" aria-label="Cheers to 2027">
       <div class="stage">
-        <div class="mascot-wrap mascot-lg">
-          <img
-            src="assets/mascot-hearts.jpg"
-            alt="Maskot kuning dikelilingi hati pink"
-            class="mascot-img blend-soft"
-            draggable="false"
-          />
+        <div class="orbit-stage">
+          <div class="photo-orbit" id="photoOrbit" aria-hidden="true"></div>
+          <div class="mascot-wrap mascot-orbit-center">
+            <img
+              src="assets/mascot-hearts.jpg"
+              alt="Maskot kuning dikelilingi hati pink"
+              class="mascot-img blend-soft"
+              draggable="false"
+            />
+          </div>
         </div>
-        <h2 class="heading-gold heading-xl">
+        <h2 class="heading-gold heading-xl shimmer-text">
           CHEERS TO<br />
           <span class="js-year">2027</span>!!
         </h2>
@@ -217,24 +287,30 @@
         <p class="body-copy body-narrow body-highlight">
           more laughter, more hugs, more memories, and more us!!
         </p>
-        <button type="button" class="btn-primary" data-next="8">
+        <button type="button" class="btn-primary" data-next="9">
           last one ♡
         </button>
       </div>
     </section>
 
-    <!-- ==================== SCREEN 8: FINAL & REPLAY ==================== -->
-    <section class="screen" id="screen-8" aria-label="Penutup">
+    <!-- ==================== SCREEN 9: FINAL & REPLAY ==================== -->
+    <section class="screen" id="screen-9" aria-label="Penutup">
       <div class="stage">
-        <div class="mascot-wrap mascot-lg">
-          <img
-            src="assets/mascot-shy.jpg"
-            alt="Maskot kuning tersipu malu dengan bintang"
-            class="mascot-img blend-soft"
-            draggable="false"
-          />
+        <div class="final-collage">
+          <div class="final-pol fp-1"><img src="assets/aisya/photo-01.jpg" alt="" /></div>
+          <div class="final-pol fp-2"><img src="assets/aisya/photo-24.jpg" alt="" /></div>
+          <div class="mascot-wrap mascot-final">
+            <img
+              src="assets/mascot-shy.jpg"
+              alt="Maskot kuning tersipu malu dengan bintang"
+              class="mascot-img blend-soft"
+              draggable="false"
+            />
+          </div>
+          <div class="final-pol fp-3"><img src="assets/aisya/photo-18.jpg" alt="" /></div>
+          <div class="final-pol fp-4"><img src="assets/aisya/photo-03.jpg" alt="" /></div>
         </div>
-        <h2 class="heading-gold heading-xl">
+        <h2 class="heading-gold heading-xl shimmer-text">
           LET'S MAKE<br />
           <span class="js-year">2027</span> UNFORGETTABLE!!
         </h2>
@@ -250,6 +326,18 @@
       </div>
     </section>
   </main>
+
+  <!-- Lightbox Modal untuk zoom foto dari mode Grid -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Lihat foto besar">
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup">×</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+        <span class="lightbox-sticker" id="lightboxSticker">💛</span>
+      </div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
 
   <script src="config.js"></script>
   <script src="script.js"></script>
